@@ -1,3 +1,6 @@
+> [IMPORTANT]
+> Esse repositório não tem relação nenhuma com os colaboradores do MARS Patcher original. Isso é apenas um FORK sem relação nenhuma.
+
 # Randovania-App (MARS Android)
 
 Projeto aberto de aplicativo Android para executar localmente o patcher Python do MARS. O aplicativo recebe uma ROM original e um arquivo JSON de patch; não gera sementes e não distribui ROMs.

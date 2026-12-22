@@ -1,4 +1,4 @@
-> [IMPORTANT]
+> [!IMPORTANT]
 > Esse repositório não tem relação nenhuma com os colaboradores do MARS Patcher original. Isso é apenas um FORK sem relação nenhuma.
 
 # Randovania-App (MARS Android)

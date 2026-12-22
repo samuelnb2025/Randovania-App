@@ -1,0 +1,43 @@
+name: MARS Core Sync Bot
+
+on:
+  # Runs automatically every Sunday at 00:00 UTC
+  schedule:
+    - cron: '0 0 * * 0'
+  # Allows manual trigger from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-mars-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Randovania-App repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch upstream MARS Patcher and ASM binaries
+        run: |
+          git clone --depth 1 https://github.com temp_mars
+          cd temp_mars
+          python pull-assembly-patches.py
+          cd ..
+          
+          # Clean old core files and copy updated ones
+          rm -rf mars-core
+          mkdir -p mars-core
+          cp -r temp_mars/src/mars_patcher/* mars-core/
+          rm -rf temp_mars
+
+      - name: Commit and push updated files
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "MARS Sync Bot"
+          git add mars-core/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(bot): sync upstream MARS patcher and ASM files" && git push)

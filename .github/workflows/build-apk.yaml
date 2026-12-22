@@ -26,18 +26,18 @@ jobs:
           cache: 'gradle'
 
       - name: Grant execute permission for gradlew
-        working-directory: ./Android
+        working-directory: ./android
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        working-directory: ./Android
+        working-directory: ./android
         run: ./gradlew assembleDebug
 
       - name: Upload APK to Workflow Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: Android/app/build/outputs/apk/debug/*.apk
+          path: android/app/build/outputs/apk/debug/*.apk
 
       - name: Create GitHub Release with APK
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
@@ -45,6 +45,6 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: Build #${{ github.run_number }}
-          files: Android/app/build/outputs/apk/debug/*.apk
+          files: android/app/build/outputs/apk/debug/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,46 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+    id "com.chaquo.python"
+}
+
+android {
+    namespace "org.randovania.app"
+    compileSdk 37
+
+    defaultConfig {
+        applicationId "org.randovania.app"
+        minSdk 35
+        targetSdk 37
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    sourceSets {
+        main {
+            python.srcDirs = ["src/main/python", "../../src"]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+python {
+    version = "3.10"
+    pip {
+        install "jsonschema"
+        install "frozendict"
+        install "typing-extensions"
+    }
+}
+
+dependencies {
+    implementation "androidx.activity:activity-ktx:1.10.1"
+}

@@ -1,83 +1,445 @@
 [build-system]
 requires = [
-    "setuptools>=62.3",
-    "setuptools_scm[toml]>=3.4.3"
+    "setuptools>=64",
+    "setuptools_scm>=10",
+    "cython",
 ]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mars_patcher"
+name = "randovania"
 authors = [
-    {name = "biospark"},
+    {name = "Henrique Gemignani Passos Lima"},
 ]
-description = "An open source randomizer patcher for Metroid Fusion."
-readme = "README.md"
-license = "GPL-3.0-only"
-requires-python = ">=3.10"
+description = "A randomizer platform for a multitude of games."
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "Development Status :: 3 - Alpha",
-    "Programming Language :: Python :: 3.10"
-
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Games/Entertainment",
 ]
-dependencies = [
-    "jsonschema",
-    "frozendict",
-    "typing-extensions",
-]
-
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"
 dynamic = ["version"]
 
-[project.optional-dependencies]
-tooling = [
-    "requests",
+dependencies = [
+    # server communication, binary version of logic db
+    "construct",
+    # Default name for exporting presets
+    "python-slugify",
+    # permalinks
+    "bitstruct",
+    # obfuscator, guest login, server code
+    "cryptography",
+    # Generator
+    "networkx",
+    "tenacity>=7.0.0",
+    # faster than networkx, but not as comprehensive
+    "rustworkx>=0.17.1",
+    # server communication
+    "python-socketio[asyncio_client]",
+    "aiohttp>=3.9.3",
+    # nonblocking file IO
+    "aiofiles",
+    # Immutable dicts, used in many places
+    "frozendict",
+    # Versioning presets
+    "dulwich>=0.24.6", # Older versions have an issue on windows when using ProcessPoolExecutor
+    # error reports
+    "sentry-sdk>=3",
+    # Patch GamesPatches JSON from rdvgame
+    "json-delta",
+    # For the Version class
+    "packaging",
+    # For sentinel
+    "typing-extensions>=4.16.0",
+    # For compressing preset/rdvgames
+    "zstandard; python_version<'3.14'",
+    # For consistent HTTPS certificate availability across platforms
+    "certifi",
+    # speedup GraphRequirement
+    "cython",
 ]
+
+[project.optional-dependencies]
+exporters = [
+    # AM2R
+    "am2r-yams==2.8.4",
+
+    # Cave Story
+    "cave-story-randomizer==2.4.2",
+    "tsc-utils>=0.2.5",
+
+    # Factorio
+    "factorio-randovania-mod==0.8.1",
+
+    # Metroid Dread
+    "open-dread-rando==2.21.0",
+    "open-dread-rando-exlaunch==1.3.0",
+
+    # Metroid Fusion and Zero Mission
+    "mars-patcher==0.19.0",
+
+    # Metroid Planets
+    "planets-yapr==1.0.4",
+
+    # Metroid Prime 1
+    "py-randomprime==1.33.2",
+    "random-enemy-attributes==1.0.9",
+
+    # Metroid Prime 1/2
+    "ppc-asm>=1.2.1",  # for multiworld
+    "open-prime-rando[nod]==0.20.1",  # but also for echoes exporting
+    "retro-data-structures==0.44.1",
+
+    # Metroid Prime 2
+    "mp2hudcolor==1.0.14",
+
+    # Metroid Prime Hunters
+    "open-prime-hunters-rando==0.15.3",
+
+    # Metroid: Samus Returns
+    "open-samus-returns-rando==3.6.2",
+
+    # Yoku's Island Express
+    "open-yoku-rando==0.0.4",
+]
+
+gui = [
+    "PySide6-Essentials==6.12.1",
+    "pyqtdarktheme-fork>=2.3.0",
+    "markdown",
+    "qasync",
+    "natsort",
+    "appdirs",
+    # Minimum version compatible with PySide 6.4. 3.6 is also needed for Python 3.11
+    "matplotlib>=3.6.2",
+    "numpy",
+    "humanize", # formatting dates
+    "nod>=1.9",
+    "async-wiiload",
+    "dolphin-memory-engine>=1.0.2",
+    "pid>=3.0.0",
+    "qrcode[pil]>=8.0",
+]
+
+server = [
+    "fastapi<0.166", # REST server
+    "jinja2", # templating
+    "uvicorn[standard]", # server runner
+    "itsdangerous", # for starlette SessionMiddleware
+    "python-multipart", # for Form data
+
+    "fastapi-socketio-handler>=0.4.0", # socketio server
+
+    # monitoring
+    "sentry-sdk[fastapi]>=3",
+    "prometheus-fastapi-instrumentator",
+
+    # discord auth
+    "aiocache",  # for fastapi_discord copy
+    "oauthlib",
+    "pyjwt",
+
+    # database
+    "peewee<4",
+    "cachetools",  # for TTLCache
+
+    # discord bot
+    "py-cord>=2.8,<2.9",  # for randovania/discord_bot; 2.3.1+ is needed for Python 3.11, 2.7 breaks tests
+    "audioop-lts; python_version>='3.13'",  # for py-cord
+    "Pillow>=9.0.0",  # for randovania/discord_bot/database_command
+    "graphviz",  # for randovania/discord_bot/database_command
+]
+
 test = [
     "pytest",
+    "hypothesis",
     "pytest-cov",
+    "pytest-qt",
+    "pytest-asyncio",
     "pytest-mock",
+    "pytest-localftpserver",
+    "pytest-xdist[psutil]",
+    "pytest-codspeed",
+    "pytest-test-groups>=1.2.1",
+    "httpx2", # for server testing
 ]
+
+website = [
+    "htmlmin2",
+    "ruamel.yaml",
+]
+
+[dependency-groups]
+installer = [
+    "pyinstaller",
+    "pyinstaller-hooks-contrib",
+    "delocate",
+]
+
 typing = [
-    "mypy",
-    "types-requests",
-    "types-pyinstaller",
-    "types-jsonschema",
-    "pre-commit"
+    "mypy<2.4.2",
+    "types-aiofiles",
+    "types-peewee<4",
+    "types-qrcode>=8.0.0.20241004",
+    "python-socketio-stubs",
+    "types-oauthlib",
+    "types-cachetools",
+    "types-Markdown",
 ]
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
 
 [project.urls]
-Repository = "https://github.com/MetroidAdvRandomizerSystem/mars-patcher"
+Homepage = "https://github.com/randovania/randovania"
 
-# Entry Points for PyInstaller
-[project.entry-points."pyinstaller40"]
-hook-dirs = "mars_patcher.__pyinstaller:get_hook_dirs"
-
-[tool.setuptools]
-package-dir = {"" = "src"}
-include-package-data = true
+[project.entry-points.console_scripts]
+randovania = "randovania.__main__:main"
 
 [tool.setuptools.packages.find]
-where = ["src"]
-namespaces = false
+include = ["randovania*"]
 
 [tool.setuptools.package-data]
-"*" = ["mf/data/**"]
-"mars_patcher.mf.data" = ["**"]
+"randovania.data" = ["README.md"]
 
 [tool.setuptools_scm]
 local_scheme = "no-local-version"
-write_to = "src/mars_patcher/version.py"
+version_file = "randovania/version.py"
+scm.git.describe_command = [
+    "git",
+    "describe",
+    "--dirty",
+    "--tags",
+    "--abbrev=40",  # ensures the full hash is included, which ends in `version.node`
+    "--long",
+    "--match",
+    "v[0-9]*",
+]
 
 [tool.ruff]
-line-length = 100
-lint.select = ["E", "F", "W", "I", "TC", "UP"]
-src = ["src"]
+line-length = 120
+
+extend-exclude = [
+    "*_ui.py",
+]
+
+[tool.ruff.lint]
+extend-select = [
+    "E",    # PyCodeStyle Errors
+    "F",    # Pyflakes (Errors/Warnings)
+    "I",    # Import Sorting (isort)
+    "ISC",  # flake8-implicit-str-concat
+    "PIE",  # flake8-pie (misc checks)
+    "PLC",  # pylint convention
+    "PLE",  # pylint error
+    "PLW",  # pylint warning
+    "PT",   # common style issues or inconsistencies with pytest-based tests (flake8-pytest-style)
+    "PTH",  # use pathlib
+    "RSE",  # flake8-raise (RSE)
+    "RUF",  # Ruff-specific rules
+    "TC",   # move type-checking only imports into a TYPE_CHECKING block (flake8-type-checking)
+    "UP",   # Python Upgrades (pyupgrade)
+    "W",    # PyCodeStyle Warnings
+    
+    "C4",      # Comprehensions (flake8-comprehensions)
+    "C90",     # complexity (mccabe)
+    "PLC0208", # iterating over set is also not deterministic, so we shouldn't do that!
+    "COM818",
+    "COM819",  # trailing comma
+    "SIM101",  # Multiple isinstance calls for {name}, merge into a single call
+
+    # pylint refactor
+    "PLR0402", # Use from {module} import {name} in lieu of alias
+    "PLR1711", # Useless return statement at end of function
+    "PLR1722", # Use sys.exit() instead of {name}
+    "PLR0206", # Cannot have defined parameters for properties
+    "PLR0133", # Two constants compared in a comparison, consider replacing {left_constant} {op} {right_constant}
+    "PLR0124", # Name compared with itself, consider replacing {actual}
+]
+ignore = [
+    "ISC001",   # may cause conflicts with formatter
+    "PLW0603",  # we use some globals here and there
+    "PLC0415",  # we explicitly use the import within a function to postpone the loading of a module
+    "PLR2044",  # Line with empty comment
+    "SIM118",   # I like `key in dict.keys()` :(
+
+    # FIXME: revisit these codes
+    "ASYNC221", # Async functions should not run processes with blocking methods
+    "BLE001",   # Do not catch blind exception: `Exception`
+    "B008",     # Do not perform function call `<>` in argument defaults
+    "B009",     # Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.
+    "B020",     # Loop control variable `report` overrides iterable it iterates
+    "B023",     # Function definition does not bind loop variable `game`
+    "DTZ001",   # `datetime.datetime()` called without a `tzinfo` argument
+    "DTZ005",   # `datetime.datetime.now()` called without a `tz` argument
+    "DTZ007",   # Naive datetime constructed using `datetime.datetime.strptime()` without %z
+    "DTZ901",   # Use of `datetime.datetime.min` without timezone information"
+    "FLY002",   # Consider f-string instead of string join
+    "FURB162",  # Unnecessary timezone replacement with zero offset
+    "ISC004",   # Unparenthesized implicit string concatenation in collection
+    "LOG015",   # call on root logger
+    "PERF102",  # When using only the values of a dict use the `values()` method
+    "PLR1704",  # Redefining argument with the local name
+    "PLW2901",  # `for` loop variable `data` overwritten by assignment target
+    "PYI063",   # Use PEP 570 syntax for positional-only parameters
+    "RET501",   # Do not explicitly `return None` in function if it is the only possible return value
+    "S110",     # `try`-`except`-`pass` detected, consider logging the exception
+    "SIM102",   # Use a single `if` statement instead of nested `if` statements
+    "SIM103",   # Return the negated condition directly
+    "SIM114",   # Combine `if` branches using logical `or` operator
+    "SIM117",   # Use a single `with` statement with multiple contexts instead of nested `with` statements
+    "TRY002",   # Create your own exception
+    "TRY401",   # Redundant exception object included in `logging.exception` call
+]
+
+[tool.ruff.lint.isort]
+# This is very desirable, but causes issues with py-cord and some usages of construct_pack.encode
+# required-imports = ["from __future__ import annotations"]
+
+[tool.ruff.lint.mccabe]
+# Flag errors (`C901`) whenever the complexity level exceeds 25.
+# Defaults to 10, but we're being very flexible right now
+max-complexity = 25
+
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-base-classes = [
+    "pydantic.BaseModel",
+    "randovania.bitpacking.bitpacking.BitPackDataclass",
+    "randovania.bitpacking.type_enforcement.DataclassPostInitTypeCheck",
+    "randovania.bitpacking.json_dataclass.JsonDataclass",
+    "randovania.layout.base.base_configuration.BaseConfiguration",
+    "randovania.exporter.game_exporter.GameExportParams",
+    "randovania.game_description.pickup.pickup_definition.base_pickup.BasePickupDefinition",
+]
+runtime-evaluated-decorators = [
+    "fastapi.FastAPI.get",
+    "fastapi.FastAPI.post",
+    "fastapi.FastAPI.put",
+    "fastapi.FastAPI.patch",
+    "fastapi.FastAPI.delete",
+    "fastapi.APIRouter.get",
+    "fastapi.APIRouter.post",
+    "fastapi.APIRouter.put",
+    "fastapi.APIRouter.patch",
+    "fastapi.APIRouter.delete",
+]
 
 [tool.mypy]
 files = [
-    "src/mars_patcher/"
+    "randovania/bitpacking/",
+    "randovania/cli/",
+    "randovania/discord_bot/preset_lookup.py",
+    "randovania/exporter/",
+    "randovania/game_connection/",
+    "randovania/game_description/",
+    "randovania/game/",
+    "randovania/games/",
+    "randovania/generator/",
+    "randovania/graph/",
+    "randovania/gui/",
+    "randovania/interface_common/",
+    "randovania/layout/",
+    "randovania/lib/",
+    "randovania/network_client/",
+    "randovania/network_common/",
+    "randovania/resolver/",
+    "randovania/server/",
+    "test/bitpacking/",
+    "test/game_connection",
+    "test/game_description/",
+    "test/games/blank/",
+    "test/games/cave_story/",
+    "test/games/dread/",
+    "test/games/prime1/gui/dialog/test_prime_cosmetic_patches_dialog.py",
+    "test/games/prime2/",
+    "test/games/samus_returns/",
+    "test/games/test_game.py",
+    "test/games/test_hashes.py",
+    "test/generator/",
+    "test/graph/",
+    "test/gui/dialog/connections_editor/",
+    "test/gui/widgets/test_async_race_room_settings_widget.py",
+    "test/lib/",
+    "test/network_client/test_async_race_room.py",
+    "test/network_client/test_network_client.py",
+    "test/resolver/test_logging.py",
+    "test/server/async_race/test_room_api_rest.py",
 ]
 follow_imports = "silent"
 disallow_untyped_defs = true
-warn_return_any = true
-warn_unreachable = true
+local_partial_types = true
+warn_unused_ignores = true
+enable_error_code = [
+    "ignore-without-code",
+]
+native_parser = true
+
+[[tool.mypy.overrides]]
+module = "test.*"
+disallow_untyped_defs = false
+check_untyped_defs = true
+disable_error_code = [
+    "method-assign",
+]
+
+[[tool.mypy.overrides]]
+module = "randovania.*.gui.generated.*"
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+# any dependencies which we do not control but are missing types go here
+# not too much can be done about these, so they're not the end of the world
+# dependencies we DO control should use `type: ignore[import-untyped]`
+module = [
+    "bitstruct.*",
+    "construct.*",
+    "graphviz.*",
+    "htmlmin.*",
+    "json_delta.*",
+    "networkx.*",
+    "pid.*",
+    "pytest_localftpserver.*",
+    "pytestqt.*",
+    "qasync.*",
+    "ruamel.*",
+    "aiocache.*",
+    "socketio_handler.*",
+    "nod.*",
+    "qdarktheme.*",
+    "appdirs.*",
+]
+ignore_missing_imports = true
+
+[tool.uv]
+required-version = ">=0.11.30"  # Good support for exclude-newer
+exclude-newer = "7 days"
+cache-keys = [
+    { git = { commit = true, tags = true } },
+    { file = "pyproject.toml" },
+    { file = "setup.py" },
+    { file = "README.md" },
+    { file = "randovania/enable-cython" },
+]
+
+[tool.uv.exclude-newer-package]
+am2r-yams = false
+cave-story-randomizer = false
+factorio-randovania-mod = false
+open-dread-rando = false
+mars-patcher = false
+planets-yapr = false
+py_randomprime = false
+random-enemy-attributes = false
+retro-data-structures = false
+mp2hudcolor = false
+open-prime-hunters-rando = false
+open-samus-returns-rando = false
+open-yoku-rando = false

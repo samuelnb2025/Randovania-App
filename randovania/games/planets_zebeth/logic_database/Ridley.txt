@@ -1,0 +1,480 @@
+----------------
+Ridley Entrance
+Extra - map_name: x392_y360
+> Teleporter to Norfair; Heals? True; Spawn Point
+  * Layers: default
+  * Teleporter to Ridley Prelude/Teleporter to Ridley
+  * Extra - object_id: 100066
+  * Extra - global_x: 6272
+  * Extra - global_y: 5632
+  > Door to Block Room E
+      Trivial
+  > Door to Lava Foyer
+      Trivial
+
+> Door to Block Room E; Heals? False
+  * Layers: default
+  * Normal Door to Block Room E/Door to Ridley Entrance
+  > Teleporter to Norfair
+      Trivial
+
+> Door to Lava Foyer; Heals? False
+  * Layers: default
+  * Normal Door to Lava Foyer/Door to Ridley Entrance
+  > Teleporter to Norfair
+      Trivial
+
+----------------
+Block Room E
+Extra - map_name: x376_y367
+> Door to Ridley Entrance; Heals? False
+  * Layers: default
+  * Normal Door to Ridley Entrance/Door to Block Room E
+  > Door to Block Room W
+      Trivial
+
+> Door to Block Room W; Heals? False
+  * Layers: default
+  * Normal Door to Block Room W/Door to Block Room E
+  > Door to Ridley Entrance
+      Trivial
+
+----------------
+Block Room W
+Extra - map_name: x360_y359
+> Door to Block Room E; Heals? False
+  * Layers: default
+  * Normal Door to Block Room E/Door to Block Room W
+  > Door to Purple Gauntlet
+      Climb High Ledge
+  > Door to Hall of Pillars
+      Trivial
+
+> Door to Purple Gauntlet; Heals? False
+  * Layers: default
+  * Normal Door to Purple Gauntlet/Door to Block Room W
+  > Door to Block Room E
+      Can Break Floor Blocks
+
+> Door to Hall of Pillars; Heals? False
+  * Layers: default
+  * Normal Door to Hall of Pillars/Door to Block Room W
+  > Door to Block Room E
+      Trivial
+
+----------------
+Purple Gauntlet
+Extra - map_name: x311_y352
+> Pickup (Missile Tank); Heals? False
+  * Layers: default
+  * Pickup 27; Category? Minor
+  * Extra - object_id: 100053
+  > Door to Block Room W
+      Varia Suit
+
+> Door to Block Room W; Heals? False
+  * Layers: default
+  * Normal Door to Block Room W/Door to Purple Gauntlet
+  > Pickup (Missile Tank)
+      Varia Suit
+
+----------------
+Hall of Pillars
+Extra - map_name: x312_y367
+> Door to Block Room W; Heals? False
+  * Layers: default
+  * Normal Door to Block Room W/Door to Hall of Pillars
+  > Door to Artificial Passage
+      All of the following:
+          Varia Suit
+          Any of the following:
+              Can Use Bombs
+              # https://youtu.be/Y2Sx2_mE7eA
+              Ice Beam and Morph Ball and Damage Boost (Beginner) and Stand On Frozen Enemies (Intermediate) and Normal Damage ≥ 100
+
+> Door to Artificial Passage; Heals? False
+  * Layers: default
+  * Missile Door to Artificial Passage/Door to Hall of Pillars
+  > Door to Block Room W
+      All of the following:
+          Varia Suit
+          Any of the following:
+              Can Use Bombs
+              # https://youtu.be/mSuIy_bssuc
+              Ice Beam and Morph Ball and Damage Boost (Beginner) and Stand On Frozen Enemies (Intermediate) and Normal Damage ≥ 100
+
+----------------
+Artificial Passage
+Extra - map_name: x264_y382
+> Door to Hall of Pillars; Heals? False
+  * Layers: default
+  * Missile Door to Hall of Pillars/Door to Artificial Passage
+  > Pickup (Energy Tank)
+      Knowledge (Beginner)
+  > Bottom part
+      Trivial
+
+> Pickup (Energy Tank); Heals? False
+  * Layers: default
+  * Pickup 28; Category? Minor
+  * Extra - object_id: 100054
+  > Door to Hall of Pillars
+      Knowledge (Beginner)
+  > Door to Dessgeega Attic
+      Trivial
+  > Bottom part
+      Trivial
+
+> Door to Dessgeega Attic; Heals? False
+  * Layers: default
+  * Normal Door to Dessgeega Attic/Door to Artificial Passage
+  > Pickup (Energy Tank)
+      Trivial
+
+> Door to Path of Reflection; Heals? False
+  * Layers: default
+  * Normal Door to Path of Reflection/Door to Artificial Passage
+  > Bottom part
+      Trivial
+
+> Door to Green Bridge; Heals? False
+  * Layers: default
+  * Normal Door to Green Bridge/Door to Artificial Passage
+  > Bottom part
+      Trivial
+
+> Bottom part; Heals? False
+  * Layers: default
+  > Door to Hall of Pillars
+      # IBJ straight up
+      IBJ (Intermediate) and Can Use Bombs
+  > Pickup (Energy Tank)
+      # IBJ straight up
+      IBJ (Intermediate) and Can Use Bombs
+  > Door to Path of Reflection
+      Trivial
+  > Door to Green Bridge
+      Trivial
+
+----------------
+Dessgeega Attic
+Extra - map_name: x240_y367
+> Door to Artificial Passage; Heals? False
+  * Layers: default
+  * Normal Door to Artificial Passage/Door to Dessgeega Attic
+  > Door to Tower of Doom
+      Varia Suit
+
+> Door to Tower of Doom; Heals? False
+  * Layers: default
+  * Normal Door to Tower of Doom/Door to Dessgeega Attic
+  > Door to Artificial Passage
+      Varia Suit
+
+----------------
+Path of Reflection
+Extra - map_name: x240_y397
+> Door to Artificial Passage; Heals? False
+  * Layers: default
+  * Normal Door to Artificial Passage/Door to Path of Reflection
+  > Door to Tower of Doom
+      Varia Suit
+
+> Door to Tower of Doom; Heals? False
+  * Layers: default
+  * Normal Door to Tower of Doom/Door to Path of Reflection
+  > Door to Artificial Passage
+      Varia Suit
+
+----------------
+Tower of Doom
+Extra - map_name: x216_y404
+> Door to Dessgeega Attic; Heals? False
+  * Layers: default
+  * Normal Door to Dessgeega Attic/Door to Tower of Doom
+  > Door to Path of Reflection
+      Trivial
+
+> Door to Path of Reflection; Heals? False
+  * Layers: default
+  * Normal Door to Path of Reflection/Door to Tower of Doom
+  > Door to Dessgeega Attic
+      Trivial
+  > Door to Infinite Gauntlet
+      Trivial
+
+> Door to Infinite Gauntlet; Heals? False
+  * Layers: default
+  * Normal Door to Infinite Gauntlet/Door to Tower of Doom
+  > Door to Path of Reflection
+      # https://youtu.be/nM_D8CVfknU
+      IBJ (Advanced) and Can Use Bombs
+
+----------------
+Infinite Gauntlet
+Extra - map_name: x344_y442
+> Door to Tower of Doom; Heals? False
+  * Layers: default
+  * Normal Door to Tower of Doom/Door to Infinite Gauntlet
+  > Pickup (Missile Tank)
+      Varia Suit
+
+> Pickup (Missile Tank); Heals? False
+  * Layers: default
+  * Pickup 30; Category? Minor
+  * Extra - object_id: 100056
+  > Door to Tower of Doom
+      Varia Suit
+  > Door to Purple Tower
+      Varia Suit
+
+> Door to Purple Tower; Heals? False
+  * Layers: default
+  * Normal Door to Purple Tower/Door to Infinite Gauntlet
+  > Pickup (Missile Tank)
+      Varia Suit
+
+----------------
+Purple Tower
+Extra - map_name: x472_y404
+> Door to Infinite Gauntlet; Heals? False
+  * Layers: default
+  * Normal Door to Infinite Gauntlet/Door to Purple Tower
+  > Door to Green Gauntlet
+      Varia Suit
+
+> Door to The Wall; Heals? False
+  * Layers: default
+  * Normal Door to The Wall/Door to Purple Tower
+  > Door to Green Gauntlet
+      Varia Suit
+  > Door to Lava Foyer
+      Varia Suit
+
+> Door to Green Gauntlet; Heals? False
+  * Layers: default
+  * Normal Door to Green Gauntlet/Door to Purple Tower
+  > Door to Infinite Gauntlet
+      Varia Suit
+  > Door to The Wall
+      Varia Suit
+
+> Door to Lava Foyer; Heals? False
+  * Layers: default
+  * Normal Door to Lava Foyer/Door to Purple Tower
+  > Door to The Wall
+      Varia Suit
+
+----------------
+Central Cache
+Extra - map_name: x368_y397
+> Door to Gambit Tower; Heals? False
+  * Layers: default
+  * Normal Door to Gambit Tower/Door to Central Cache
+  > Pickup (Missile Tank)
+      Varia Suit
+
+> Pickup (Missile Tank); Heals? False
+  * Layers: default
+  * Pickup 31; Category? Minor
+  * Extra - object_id: 100057
+  > Door to Gambit Tower
+      Varia Suit
+
+----------------
+Gambit Tower
+Extra - map_name: x344_y412
+> Door to Green Bridge; Heals? False
+  * Layers: default
+  * Normal Door to Green Bridge/Door to Gambit Tower
+  > Door to Central Cache
+      Trivial
+  > Bottom part
+      Trivial
+
+> Door to Central Cache; Heals? False
+  * Layers: default
+  * Normal Door to Central Cache/Door to Gambit Tower
+  > Door to Green Bridge
+      Trivial
+
+> Door to Green Gauntlet; Heals? False
+  * Layers: default
+  * Normal Door to Green Gauntlet/Door to Gambit Tower
+  > Bottom part
+      Trivial
+
+> Door to Ominous Hall; Heals? False
+  * Layers: default
+  * Normal Door to Ominous Hall/Door to Gambit Tower
+  > Bottom part
+      Trivial
+
+> Bottom part; Heals? False
+  * Layers: default
+  > Door to Green Bridge
+      # IBJ straight up
+      IBJ (Intermediate) and Can Use Bombs
+  > Door to Green Gauntlet
+      Trivial
+  > Door to Ominous Hall
+      Trivial
+
+----------------
+Green Bridge
+Extra - map_name: x304_y397
+> Door to Artificial Passage; Heals? False
+  * Layers: default
+  * Normal Door to Artificial Passage/Door to Green Bridge
+  > Door to Gambit Tower
+      Varia Suit
+
+> Door to Gambit Tower; Heals? False
+  * Layers: default
+  * Normal Door to Gambit Tower/Door to Green Bridge
+  > Door to Artificial Passage
+      Varia Suit
+
+----------------
+Green Gauntlet
+Extra - map_name: x408_y427
+> Door to Gambit Tower; Heals? False
+  * Layers: default
+  * Normal Door to Gambit Tower/Door to Green Gauntlet
+  > Door to Purple Tower
+      Varia Suit
+
+> Door to Purple Tower; Heals? False
+  * Layers: default
+  * Normal Door to Purple Tower/Door to Green Gauntlet
+  > Door to Gambit Tower
+      Varia Suit
+
+----------------
+Ominous Hall
+Extra - map_name: x304_y427
+> Door to Gambit Tower; Heals? False
+  * Layers: default
+  * Normal Door to Gambit Tower/Door to Ominous Hall
+  > Door to Ridley Arena
+      Varia Suit
+
+> Door to Ridley Arena; Heals? False
+  * Layers: default
+  * Normal Door to Ridley Arena/Door to Ominous Hall
+  > Door to Gambit Tower
+      Varia Suit
+
+----------------
+Ridley Arena
+Extra - map_name: x264_y427
+> Door to Ominous Hall; Heals? False
+  * Layers: default
+  * Normal Door to Ominous Hall/Door to Ridley Arena
+  > Platform
+      Trivial
+
+> Door to Lava Reliquary; Heals? False
+  * Layers: default
+  * 10 Missiles Door to Lava Reliquary/Door to Ridley Arena
+  > Platform
+      All of the following:
+          Morph Ball
+          # TODO: add movement
+          Bombs or Unmorph Jump (Beginner)
+
+> Event - Ridley Killed; Heals? False
+  * Layers: default
+  * Event Ridley Boss Killed
+  > Platform
+      Trivial
+  > Pickup (Boss Key)
+      Trivial
+
+> Platform; Heals? False
+  * Layers: default
+  > Door to Ominous Hall
+      Trivial
+  > Door to Lava Reliquary
+      Any of the following:
+          Can Use Bombs
+          # https://youtu.be/CrQ2zxU9n5g
+          Morph Ball and Before Ridley Boss Killed and Damage Boost (Beginner)
+  > Event - Ridley Killed
+      All of the following:
+          # Energy requirements
+          Combat (Advanced) or Normal Damage ≥ 250
+          Any of the following:
+              # Damage requirements
+              Missiles ≥ 25
+              All of the following:
+                  Combat (Intermediate)
+                  Wave Beam or Can Use Bombs
+
+> Pickup (Boss Key); Heals? False
+  * Layers: default
+  * Pickup 40; Category? Major
+  * Extra - object_id: 100085
+  > Pickup (Big Missile Tank)
+      Trivial
+
+> Pickup (Big Missile Tank); Heals? False
+  * Layers: default
+  * Pickup 41; Category? Major
+  * Extra - object_id: 100086
+  > Event - Ridley Killed
+      Trivial
+
+----------------
+Lava Reliquary
+Extra - map_name: x240_y427
+> Pickup (Energy Tank); Heals? False
+  * Layers: default
+  * Pickup 29; Category? Minor
+  * Extra - object_id: 100055
+  > Fake lava
+      Varia Suit
+
+> Door to Ridley Arena; Heals? False
+  * Layers: default
+  * 10 Missiles Door to Ridley Arena/Door to Lava Reliquary
+  > Fake lava
+      Varia Suit
+
+> Fake lava; Heals? False
+  * Layers: default
+  > Pickup (Energy Tank)
+      Varia Suit
+  > Door to Ridley Arena
+      Varia Suit and Climb High Ledge
+
+----------------
+Lava Foyer
+Extra - map_name: x432_y367
+> Door to Ridley Entrance; Heals? False
+  * Layers: default
+  * Normal Door to Ridley Entrance/Door to Lava Foyer
+  > Door to Purple Tower
+      Varia Suit
+
+> Door to Purple Tower; Heals? False
+  * Layers: default
+  * Normal Door to Purple Tower/Door to Lava Foyer
+  > Door to Ridley Entrance
+      Varia Suit
+
+----------------
+The Wall
+Extra - map_name: x424_y397
+> Door to Purple Tower; Heals? False
+  * Layers: default
+  * Normal Door to Purple Tower/Door to The Wall
+  > Air hole
+      Trivial
+
+> Air hole; Heals? True
+  * Layers: default
+  * Kill enemies coming from there to get health and ammo
+  > Door to Purple Tower
+      Trivial
+

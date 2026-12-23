@@ -1,0 +1,498 @@
+----------------
+Lava Passage
+Extra - map_name: Tourian1
+Extra - room_id: [1]
+> Door to Elevator to Brinstar; Heals? False
+  * Layers: default
+  * Blue Door to Elevator to Brinstar/Door to Lava Passage
+  * Extra - door_idx: [2]
+  > Room Center
+      Trivial
+
+> Door to Metroid Pit; Heals? False
+  * Layers: default
+  * Blue Door to Metroid Pit/Door to Lava Passage
+  * Extra - door_idx: [3]
+  > Room Center
+      Trivial
+
+> Room Center; Heals? False
+  * Layers: default
+  > Door to Elevator to Brinstar
+      After Metroid Room 3 Cleared
+  > Door to Metroid Pit
+      After Metroid Room 3 Cleared
+  > Event - Metroids
+      All of the following:
+          # 4 Metroids (100HP each)
+          Ice Beam and Can Use Bombs
+          Missiles ≥ 25 or Super Missiles ≥ 5
+
+> Event - Metroids; Heals? False
+  * Layers: default
+  * Event Metroid Room 3 Cleared
+  > Room Center
+      Trivial
+
+----------------
+Ledged Shaft
+Extra - map_name: Tourian2
+Extra - room_id: [2]
+> Door to I Shaped Room; Heals? False
+  * Layers: default
+  * Blue Door to I Shaped Room/Door to Ledged Shaft
+  * Extra - door_idx: [4]
+  > Room Center
+      Trivial
+
+> Door to Triple-Tiered Room; Heals? False
+  * Layers: default
+  * Blue Door to Triple-Tiered Room/Door to Ledged Shaft
+  * Extra - door_idx: [5]
+  > Room Center
+      Climb Ledges
+
+> Room Center; Heals? False
+  * Layers: default
+  > Door to I Shaped Room
+      After Metroid Room 5 Cleared
+  > Door to Triple-Tiered Room
+      After Metroid Room 5 Cleared
+  > Event - Metroids Defeated
+      All of the following:
+          # 6 Metroids (100HP each)
+          Ice Beam and Can Use Bombs
+          Missiles ≥ 40 or Super Missiles ≥ 8
+
+> Event - Metroids Defeated; Heals? False
+  * Layers: default
+  * Event Metroid Room 5 Cleared
+  > Room Center
+      Trivial
+
+----------------
+Rinka Hall
+Extra - map_name: Tourian3
+Extra - room_id: [3, 10]
+> Door to Save Station (South); Heals? False
+  * Layers: default
+  * Blue Door to Save Station (South)/Door to Rinka Hall
+  * Extra - door_idx: [6, 20]
+  > Rinka Refill
+      Trivial
+
+> Door to Command Center; Heals? False
+  * Layers: default
+  * Missile Door to Command Center/Door to Rinka Hall
+  * Extra - door_idx: [7, 19]
+  > Rinka Refill
+      Trivial
+
+> Rinka Refill; Heals? True
+  * Layers: default
+  > Door to Save Station (South)
+      Trivial
+  > Door to Command Center
+      Trivial
+
+----------------
+Command Center
+Extra - map_name: Tourian4
+Extra - room_id: [4, 9]
+> Door to Rinka Hall; Heals? False
+  * Layers: default
+  * Missile Door to Rinka Hall/Door to Command Center
+  * Extra - door_idx: [18]
+  > Arena
+      After Tourian Zebetites Defeated and Tunnel Climb
+  > Event - Zebetites Defeated
+      # 4 Zebetites (140HP each)
+      Missiles ≥ 40 or Super Missiles ≥ 10
+
+> Door to Escape Shaft; Heals? False
+  * Layers: default
+  * Blue Door to Escape Shaft/Open Passage to Command Center
+  * Extra - door_idx: [9, 17]
+  > Arena
+      After Boss Mother Brain Defeated
+
+> Open Passage to Reliquary; Heals? False
+  * Layers: default
+  * Vertical Passage to Reliquary/Open Passage to Command Center
+  * Extra - door_idx: [16]
+  > Arena
+      After Boss Mother Brain Defeated
+
+> Arena; Heals? False
+  * Layers: default
+  > Door to Rinka Hall
+      All of the following:
+          # After Mother Brain is defeated the room changes states
+          After Boss Mother Brain Defeated
+          Any of the following:
+              Space Jump (Unknown Item 2)
+              Gravity Suit and Climb High Ledges
+  > Door to Escape Shaft
+      After Boss Mother Brain Defeated
+  > Open Passage to Reliquary
+      After Boss Mother Brain Defeated
+  > Event - Mother Brain
+      All of the following:
+          # Mother Brain (400HP for the Glass, 700HP for the Body)
+          Normal Damage ≥ 500
+          Missiles ≥ 70 or Super Missiles ≥ 15
+
+> Event - Mother Brain; Heals? False
+  * Layers: default
+  * Event Boss Mother Brain Defeated
+  > Arena
+      Trivial
+
+> Event - Zebetites Defeated; Heals? False
+  * Layers: default
+  * Event Tourian Zebetites Defeated
+  > Door to Rinka Hall
+      Trivial
+
+----------------
+Save Station (South)
+Extra - map_name: Tourian6
+Extra - room_id: [6]
+> Door to Triple-Tiered Room; Heals? False
+  * Layers: default
+  * Blue Door to Triple-Tiered Room/Door to Save Station (South)
+  * Extra - door_idx: [12]
+  > Save Station
+      Trivial
+
+> Door to Rinka Hall; Heals? False
+  * Layers: default
+  * Blue Door to Rinka Hall/Door to Save Station (South)
+  * Extra - door_idx: [13]
+  > Save Station
+      Trivial
+
+> Save Station; Heals? False; Spawn Point
+  * Layers: default
+  * Extra - X: 9
+  * Extra - Y: 9
+  > Door to Triple-Tiered Room
+      Trivial
+  > Door to Rinka Hall
+      Trivial
+
+----------------
+Reliquary
+Extra - map_name: Tourian7
+Extra - room_id: [7]
+> Pickup (Power Bomb Tank); Heals? False
+  * Layers: default
+  * Pickup 62; Category? Minor
+  * Extra - blockx: 14
+  * Extra - blocky: 8
+  > Open Passage to Command Center
+      Tunnel Climb
+
+> Open Passage to Command Center; Heals? False
+  * Layers: default
+  * Vertical Passage to Command Center/Open Passage to Reliquary
+  * Extra - door_idx: [15]
+  > Pickup (Power Bomb Tank)
+      Morph Ball
+
+----------------
+Escape Shaft
+Extra - map_name: Tourian8
+Extra - room_id: [8, 5]
+> Pickup (Missile Tank); Heals? False
+  * Layers: default
+  * Pickup 63; Category? Minor
+  * Extra - blockx: 11
+  * Extra - blocky: 109
+  > Open Passage to Command Center
+      Trivial
+
+> Elevator to Crateria; Heals? False
+  * Layers: default
+  * Elevator Up to Elevator to Tourian/Elevator to Tourian
+  * Extra - door_idx: [21, 11]
+  > Open Passage to Command Center
+      Trivial
+
+> Open Passage to Command Center; Heals? False
+  * Layers: default
+  * Horizontal Passage to Command Center/Door to Escape Shaft
+  * Extra - door_idx: [22, 10]
+  > Pickup (Missile Tank)
+      Space Jump (Unknown Item 2) and Speed Booster and After Boss Mother Brain Defeated
+  > Elevator to Crateria
+      Climb Ledges
+
+----------------
+Save Station (North)
+Extra - map_name: Tourian11
+Extra - room_id: [11]
+> Door to Elevator to Brinstar; Heals? False
+  * Layers: default
+  * Blue Door to Elevator to Brinstar/Door to Save Station (North)
+  * Extra - door_idx: [24]
+  > Save Station
+      Trivial
+
+> Door to Antechamber; Heals? False
+  * Layers: default
+  * Blue Door to Antechamber/Door to Save Station (North)
+  * Extra - door_idx: [25]
+  > Save Station
+      Trivial
+
+> Save Station; Heals? False; Spawn Point
+  * Layers: default
+  * Extra - X: 9
+  * Extra - Y: 9
+  > Door to Elevator to Brinstar
+      Trivial
+  > Door to Antechamber
+      Trivial
+
+----------------
+Antechamber
+Extra - map_name: Tourian12
+Extra - room_id: [12]
+> Door to Save Station (North); Heals? False
+  * Layers: default
+  * Blue Door to Save Station (North)/Door to Antechamber
+  * Extra - door_idx: [26]
+  > Door to First Shaft
+      Trivial
+
+> Door to First Shaft; Heals? False
+  * Layers: default
+  * Blue Door to First Shaft/Door to Antechamber
+  * Extra - door_idx: [27]
+  > Door to Save Station (North)
+      Trivial
+
+----------------
+First Shaft
+Extra - map_name: Tourian13
+Extra - room_id: [13]
+> Door to Antechamber; Heals? False
+  * Layers: default
+  * Blue Door to Antechamber/Door to First Shaft
+  * Extra - door_idx: [28]
+  > Door to Entrance
+      Trivial
+
+> Door to Entrance; Heals? False
+  * Layers: default
+  * Blue Door to Entrance/Door to First Shaft
+  * Extra - door_idx: [29]
+  > Door to Antechamber
+      Climb Ledges
+
+----------------
+Entrance
+Extra - map_name: Tourian14
+Extra - room_id: [14]
+> Door to First Shaft; Heals? False
+  * Layers: default
+  * Blue Door to First Shaft/Door to Entrance
+  * Extra - door_idx: [30]
+  > Room Center
+      Trivial
+
+> Door to Elevator to Brinstar; Heals? False
+  * Layers: default
+  * Blue Door to Elevator to Brinstar/Door to Entrance
+  * Extra - door_idx: [31]
+  > Room Center
+      Trivial
+
+> Room Center; Heals? False
+  * Layers: default
+  > Door to First Shaft
+      After Metroid Room 1 Cleared
+  > Door to Elevator to Brinstar
+      After Metroid Room 1 Cleared and Climb Ledges
+  > Event - Metroids Defeated
+      All of the following:
+          # 1 Metroid (100HP)
+          Ice Beam and Can Use Bombs
+          Missiles ≥ 10 or Super Missiles ≥ 2
+
+> Event - Metroids Defeated; Heals? False
+  * Layers: default
+  * Event Metroid Room 1 Cleared
+  > Room Center
+      Trivial
+
+----------------
+Elevator to Brinstar
+Extra - map_name: Tourian15
+Extra - room_id: [15, 0]
+> Door to Lava Passage; Heals? False
+  * Layers: default
+  * Blue Door to Lava Passage/Door to Elevator to Brinstar
+  * Extra - door_idx: [23]
+  > Room Center
+      Climb Ledges
+
+> Door to Entrance; Heals? False
+  * Layers: default
+  * Blue Door to Entrance/Door to Elevator to Brinstar
+  * Extra - door_idx: [32, 35]
+  > Room Center
+      Trivial
+
+> Door to Save Station (North); Heals? False
+  * Layers: default
+  * Blue Door to Save Station (North)/Door to Elevator to Brinstar
+  * Extra - door_idx: [36, 1]
+  > Elevator to Brinstar
+      Trivial
+
+> Elevator to Brinstar; Heals? False
+  * Layers: default
+  * Elevator Up to Elevator to Tourian/Elevator to Tourian
+  * Extra - door_idx: [0]
+  > Door to Save Station (North)
+      Trivial
+
+> Room Center; Heals? False
+  * Layers: default
+  > Door to Lava Passage
+      After Metroid Room 2 Cleared
+  > Door to Entrance
+      After Metroid Room 2 Cleared and Climb Ledges
+  > Event - Metroids Defeated
+      All of the following:
+          # 2 Metroids (100HP each)
+          Ice Beam and Can Use Bombs
+          Missiles ≥ 15 or Super Missiles ≥ 3
+
+> Event - Metroids Defeated; Heals? False
+  * Layers: default
+  * Event Metroid Room 2 Cleared
+  > Room Center
+      Trivial
+
+----------------
+Triple-Tiered Room
+Extra - map_name: Tourian16
+Extra - room_id: [16]
+> Door to Ledged Shaft; Heals? False
+  * Layers: default
+  * Blue Door to Ledged Shaft/Door to Triple-Tiered Room
+  * Extra - door_idx: [33]
+  > Room Center
+      Trivial
+
+> Door to Save Station (South); Heals? False
+  * Layers: default
+  * Blue Door to Save Station (South)/Door to Triple-Tiered Room
+  * Extra - door_idx: [34]
+  > Room Center
+      Trivial
+
+> Room Center; Heals? False
+  * Layers: default
+  > Door to Ledged Shaft
+      After Metroid Room 6 Cleared
+  > Door to Save Station (South)
+      After Metroid Room 6 Cleared
+  > Event - Metroids Defeated
+      All of the following:
+          Can Use Any Bombs
+          All of the following:
+              # 6 Metroids (100HP each)
+              Ice Beam and Can Use Bombs
+              Missiles ≥ 40 or Super Missiles ≥ 8
+
+> Event - Metroids Defeated; Heals? False
+  * Layers: default
+  * Event Metroid Room 6 Cleared
+  > Room Center
+      Climb High Ledges
+
+----------------
+Save Station (East)
+Extra - map_name: Tourian17
+Extra - room_id: [17]
+> Door to I Shaped Room; Heals? False
+  * Layers: default
+  * Blue Door to I Shaped Room/Door to Save Station (East)
+  * Extra - door_idx: [42]
+  > Save Station
+      Trivial
+
+> Save Station; Heals? False; Spawn Point
+  * Layers: default
+  * Extra - X: 9
+  * Extra - Y: 9
+  > Door to I Shaped Room
+      Trivial
+
+----------------
+I Shaped Room
+Extra - map_name: Tourian18
+Extra - room_id: [18]
+> Door to Metroid Pit; Heals? False
+  * Layers: default
+  * Blue Door to Metroid Pit/Door to I Shaped Room
+  * Extra - door_idx: [37]
+  > Door to Save Station (East)
+      Trivial
+
+> Door to Ledged Shaft; Heals? False
+  * Layers: default
+  * Blue Door to Ledged Shaft/Door to I Shaped Room
+  * Extra - door_idx: [38]
+  > Door to Save Station (East)
+      Climb Ledges
+
+> Door to Save Station (East); Heals? False
+  * Layers: default
+  * Blue Door to Save Station (East)/Door to I Shaped Room
+  * Extra - door_idx: [41]
+  > Door to Metroid Pit
+      Trivial
+  > Door to Ledged Shaft
+      Trivial
+
+----------------
+Metroid Pit
+Extra - map_name: Tourian19
+Extra - room_id: [19]
+> Door to Lava Passage; Heals? False
+  * Layers: default
+  * Blue Door to Lava Passage/Door to Metroid Pit
+  * Extra - door_idx: [39]
+  > Room Center
+      Trivial
+
+> Door to I Shaped Room; Heals? False
+  * Layers: default
+  * Blue Door to I Shaped Room/Door to Metroid Pit
+  * Extra - door_idx: [40]
+  > Room Center
+      Trivial
+
+> Room Center; Heals? False
+  * Layers: default
+  > Door to Lava Passage
+      After Metroid Room 4 Cleared and Climb High Ledges
+  > Door to I Shaped Room
+      After Metroid Room 4 Cleared and Climb Ledges
+  > Event - Metroids
+      All of the following:
+          # 4 Metroids (100HP each)
+          Ice Beam and Can Use Bombs
+          Missiles ≥ 25 or Super Missiles ≥ 5
+
+> Event - Metroids; Heals? False
+  * Layers: default
+  * Event Metroid Room 4 Cleared
+  > Room Center
+      Trivial
+

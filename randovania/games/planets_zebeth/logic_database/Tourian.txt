@@ -1,0 +1,111 @@
+----------------
+Tourian Entrance
+Extra - map_name: x40_y75
+> Teleporter to Brinstar; Heals? True; Spawn Point
+  * Layers: default
+  * Teleporter to Tourian Prelude/Teleporter to Tourian; Excluded from Dock Lock Rando
+  * Extra - object_id: 100022
+  * Extra - global_x: 640
+  * Extra - global_y: 832
+  > Door to Testing Chamber
+      Get rid of Larva Metroid
+
+> Door to Testing Chamber; Heals? False
+  * Layers: default
+  * 10 Missiles Door to Testing Chamber/Door to Tourian Entrance
+  > Teleporter to Brinstar
+      Get rid of Larva Metroid
+
+----------------
+Testing Chamber
+Extra - map_name: x96_y97
+> Door to Tourian Entrance; Heals? False
+  * Layers: default
+  * 10 Missiles Door to Tourian Entrance/Door to Testing Chamber
+  > Door to Rinka Tower
+      Get rid of Larva Metroid
+
+> Door to Rinka Tower; Heals? False
+  * Layers: default
+  * Missile Door to Rinka Tower/Door to Testing Chamber
+  > Door to Tourian Entrance
+      Get rid of Larva Metroid
+
+----------------
+Rinka Tower
+Extra - map_name: x152_y127
+> Door to Testing Chamber; Heals? False
+  * Layers: default
+  * Missile Door to Testing Chamber/Door to Rinka Tower
+  > Door to Pipe Hall
+      Get rid of Larva Metroid
+
+> Door to Pipe Hall; Heals? False
+  * Layers: default
+  * Missile Door to Pipe Hall/Door to Rinka Tower
+  > Door to Testing Chamber
+      Get rid of Larva Metroid
+
+----------------
+Pipe Hall
+Extra - map_name: x104_y157
+> Door to Rinka Tower; Heals? False
+  * Layers: default
+  * Missile Door to Rinka Tower/Door to Pipe Hall
+  > Door to Command Center
+      Get rid of Larva Metroid
+
+> Door to Command Center; Heals? False
+  * Layers: default
+  * Normal Door to Command Center/Door to Pipe Hall
+  > Door to Rinka Tower
+      Get rid of Larva Metroid
+
+----------------
+Command Center
+Extra - map_name: x40_y157
+> Door to Pipe Hall; Heals? False
+  * Layers: default
+  * Normal Door to Pipe Hall/Door to Command Center
+  > Event - Mother Brain
+      All of the following:
+          Any of the following:
+              # Health Requirements
+              Normal Damage ≥ 500
+              Combat (Intermediate) and Normal Damage ≥ 300
+              Combat (Advanced) and Normal Damage ≥ 100
+          Any of the following:
+              # Ammo requirements
+              Missiles ≥ 90
+              # Have to go farm after zebetites
+              Missiles ≥ 50 and Combat (Intermediate)
+
+> Event - Mother Brain; Heals? False
+  * Layers: default
+  * Event Mother Brain Boss Killed
+  > Door to Pipe Hall
+      Trivial
+  > Dock to Escape Route
+      Trivial
+
+> Dock to Escape Route; Heals? False
+  * Layers: default
+  * Open Passage to Escape Route/Door to Command Center
+  > Event - Mother Brain
+      Trivial
+
+----------------
+Escape Route
+Extra - map_name: x8_y97
+> Door to Command Center; Heals? False
+  * Layers: default
+  * Normal Door to Command Center/Dock to Escape Route
+  > Event - End Game
+      Trivial
+
+> Event - End Game; Heals? False
+  * Layers: default
+  * Event Credits
+  > Door to Command Center
+      Trivial
+

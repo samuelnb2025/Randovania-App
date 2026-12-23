@@ -1,0 +1,56 @@
+from unittest.mock import MagicMock
+
+import pytest
+
+from randovania.exporter import pickup_exporter
+from randovania.game_description.assignment import PickupTarget
+from randovania.games.fusion.exporter.patch_data_factory import FusionPatchDataFactory
+from randovania.games.fusion.layout.fusion_cosmetic_patches import FusionCosmeticPatches
+from randovania.generator.pickup_pool import pickup_creator
+from randovania.interface_common.worlds_configuration import WorldsConfiguration
+from randovania.layout.layout_description import LayoutDescription
+
+
+@pytest.mark.usefixtures("_mock_seed_hash")
+@pytest.mark.parametrize(
+    ("rdvgame_filename", "expected_results_filename", "num_of_players"),
+    [
+        ("starter_preset.rdvgame", "shiny_pickups_dict_from_starter_preset.json", 1),  # starter preset
+    ],
+)
+def test_create_pickups_dict_shiny(
+    test_files_dir, rdvgame_filename, expected_results_filename, num_of_players, mocker, acceptance_check
+):
+    # Setup
+    rdvgame = test_files_dir.joinpath("log_files", "fusion", rdvgame_filename)
+    worlds_config = WorldsConfiguration(0, {i: f"Player {i + 1}" for i in range(num_of_players)})
+    description = LayoutDescription.from_file(rdvgame)
+    cosmetic_patches = FusionCosmeticPatches()
+    mocker.patch("random.Random.randint", new_callable=MagicMock, return_value=0)
+
+    data = FusionPatchDataFactory(description, worlds_config, cosmetic_patches)
+
+    db = data.game
+
+    useless_target = PickupTarget(
+        pickup_creator.create_nothing_pickup(db.get_resource_database_view(), "Empty"), data.worlds_config.world_index
+    )
+
+    memo_data = data.create_memo_data()
+
+    pickup_list = pickup_exporter.export_all_indices(
+        data.patches,
+        useless_target,
+        data.game,
+        data.rng,
+        data.configuration.pickup_model_style,
+        data.configuration.pickup_model_data_source,
+        exporter=pickup_exporter.create_pickup_exporter(memo_data, data.worlds_config, data.game.game),
+        visual_nothing=pickup_creator.create_visual_nothing(data.game_enum(), "Empty"),
+    )
+
+    # Run
+    pickups_dict = data._create_pickup_dict(pickup_list)
+
+    # Expected Result
+    acceptance_check(test_files_dir.joinpath("patcher_data", "fusion", expected_results_filename), pickups_dict)

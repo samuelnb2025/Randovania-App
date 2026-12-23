@@ -1,0 +1,21 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from randovania.games.samus_returns.layout.msr_configuration import MSRConfiguration
+from randovania.gui.game_details.teleporter_details_tab import TeleporterDetailsTab
+
+if TYPE_CHECKING:
+    from randovania.game_description.game_patches import GamePatches
+    from randovania.interface_common.worlds_configuration import WorldsConfiguration
+
+
+class MSRTeleporterDetailsTab(TeleporterDetailsTab[MSRConfiguration]):
+    @classmethod
+    def should_appear_for(
+        cls, configuration: MSRConfiguration, all_patches: list[GamePatches], players: WorldsConfiguration
+    ) -> bool:
+        return not configuration.teleporters.is_vanilla
+
+    def tab_title(self) -> str:
+        return "Elevators"

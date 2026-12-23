@@ -5,35 +5,55 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.OpenableColumns
+import android.text.Editable
+import android.text.InputType
+import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
+import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import com.chaquo.python.Python
 import com.chaquo.python.android.AndroidPlatform
 import java.io.File
+import java.security.SecureRandom
 import java.util.concurrent.Executors
+import org.json.JSONArray
+import org.json.JSONObject
 
 class MainActivity : ComponentActivity() {
     private val executor = Executors.newSingleThreadExecutor()
+    private val progressHandler = Handler(Looper.getMainLooper())
     private var romUri: Uri? = null
-    private var patchUri: Uri? = null
     private var outputUri: Uri? = null
+    private var generatedPatchFile: File? = null
     private var operationMessageVisible = false
     private var patchInProgress = false
+    private var seedGenerationInProgress = false
+    private var presetsReady = false
+    private var selectedPreset: PresetOption? = null
+    private val presets = mutableListOf<PresetOption>()
     private val filePickerButtons = mutableListOf<Button>()
+    private lateinit var presetSpinner: Spinner
+    private lateinit var seedNumberInput: EditText
+    private lateinit var randomSeedButton: Button
+    private lateinit var generateButton: Button
     private lateinit var romSelection: TextView
-    private lateinit var patchSelection: TextView
     private lateinit var outputSelection: TextView
     private lateinit var status: TextView
     private lateinit var runButton: Button
+    private lateinit var seedSummary: TextView
 
     private val chooseRom = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         romUri = uri
@@ -41,14 +61,6 @@ class MainActivity : ComponentActivity() {
         operationMessageVisible = false
         updateRunButton()
     }
-
-    private val choosePatch =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            patchUri = uri
-            patchSelection.text = uri?.let(::displayName) ?: "Nenhum arquivo de seed selecionado"
-            operationMessageVisible = false
-            updateRunButton()
-        }
 
     private val chooseOutput =
         registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
@@ -103,6 +115,7 @@ class MainActivity : ComponentActivity() {
         )
 
         content.addView(buildInfoCard(), spaced(24))
+        content.addView(buildSeedCard(), spaced(14))
 
         content.addView(buildFileCard(
             step = "01",
@@ -115,15 +128,6 @@ class MainActivity : ComponentActivity() {
 
         content.addView(buildFileCard(
             step = "02",
-            title = "Arquivo da seed",
-            description = "Escolha o JSON de patch exportado pelo Randovania.",
-            selection = { patchSelection = it },
-            action = { choosePatch.launch(arrayOf("application/json", "text/*", "*/*")) },
-            accessibilityLabel = "Selecionar arquivo JSON da seed",
-        ), spaced(14))
-
-        content.addView(buildFileCard(
-            step = "03",
             title = "ROM patcheada",
             description = "Defina o nome e o local do arquivo final.",
             selection = { outputSelection = it },
@@ -134,7 +138,7 @@ class MainActivity : ComponentActivity() {
         content.addView(buildStatusCard(), spaced(14))
         content.addView(
             label(
-                "O app não inclui jogos nem gera seeds. Use uma ROM obtida legalmente.",
+                "A geração da seed e o patch são feitos localmente. Use uma ROM obtida legalmente.",
                 12f,
                 TEXT_MUTED,
             ),
@@ -166,6 +170,7 @@ class MainActivity : ComponentActivity() {
 
         setContentView(page)
         updateRunButton()
+        loadPresets()
     }
 
     private fun buildBrandHeader(): View {
@@ -210,14 +215,100 @@ class MainActivity : ComponentActivity() {
     private fun buildInfoCard(): View {
         val card = card()
         card.addView(label("JOGO SUPORTADO", 10f, TEXT_MUTED, bold = true), matchWidth())
+        card.addView(label("Metroid Fusion", 16f, TEXT_PRIMARY, bold = true), spaced(7))
         card.addView(
-            label("Metroid Fusion  ·  Zero Mission (em desenvolvimento)", 16f, TEXT_PRIMARY, bold = true),
-            spaced(7),
-        )
-        card.addView(
-            label("A ROM e o arquivo de patch devem pertencer ao mesmo jogo.", 13f, TEXT_SECONDARY),
+            label("Gere uma seed offline com um preset oficial do Randovania.", 13f, TEXT_SECONDARY),
             spaced(4),
         )
+        return card
+    }
+
+    private fun buildSeedCard(): View {
+        val card = card()
+        card.addView(label("PRESET", 10f, TEXT_MUTED, bold = true), matchWidth())
+        card.addView(
+            label("Configure sua seed", 18f, TEXT_PRIMARY, bold = true),
+            spaced(6),
+        )
+        card.addView(
+            label("Escolha um preset e informe o número da seed.", 13f, TEXT_SECONDARY),
+            spaced(4),
+        )
+
+        presetSpinner = Spinner(this).apply {
+            setPadding(dp(10), dp(4), dp(10), dp(4))
+            background = rounded(BACKGROUND, 10, strokeColor = BORDER)
+            isEnabled = false
+            contentDescription = "Preset de Metroid Fusion"
+        }
+        card.addView(presetSpinner, spaced(12))
+
+        val seedRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        seedNumberInput = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_NUMBER
+            setSingleLine(true)
+            textSize = 16f
+            setTextColor(color(TEXT_PRIMARY))
+            setHintTextColor(color(TEXT_MUTED))
+            hint = "Número da seed"
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            background = rounded(BACKGROUND, 10, strokeColor = BORDER)
+            setText(SecureRandom().nextInt(Int.MAX_VALUE).toString())
+            contentDescription = "Número da seed"
+        }
+        seedRow.addView(seedNumberInput, LinearLayout.LayoutParams(0, dp(50), 1f))
+        randomSeedButton = Button(this).apply {
+            text = "Aleatória"
+            textSize = 13f
+            isAllCaps = false
+            minHeight = dp(48)
+            setTextColor(color(ACCENT))
+            background = rounded(CARD_HIGHLIGHT, 10, strokeColor = BORDER)
+            setOnClickListener {
+                seedNumberInput.setText(SecureRandom().nextInt(Int.MAX_VALUE).toString())
+            }
+        }
+        seedRow.addView(randomSeedButton, LinearLayout.LayoutParams(-2, dp(50)).apply {
+            marginStart = dp(8)
+        })
+        card.addView(seedRow, spaced(10))
+
+        seedSummary = label("Nenhuma seed gerada.", 12f, TEXT_MUTED)
+        card.addView(seedSummary, spaced(8))
+        generateButton = Button(this).apply {
+            text = "Gerar seed offline"
+            textSize = 15f
+            typeface = Typeface.DEFAULT_BOLD
+            isAllCaps = false
+            minHeight = dp(50)
+            setTextColor(color(BACKGROUND))
+            background = rounded(ACCENT, 12)
+            contentDescription = "Gerar seed de Metroid Fusion offline"
+            setOnClickListener { generateSeed() }
+        }
+        card.addView(generateButton, spaced(10))
+        seedNumberInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                invalidateGeneratedSeed()
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        presetSpinner.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+            override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
+            override fun onItemSelected(
+                parent: android.widget.AdapterView<*>?,
+                view: View?,
+                position: Int,
+                id: Long,
+            ) {
+                selectedPreset = presets.getOrNull(position)
+                invalidateGeneratedSeed()
+            }
+        }
         return card
     }
 
@@ -260,7 +351,6 @@ class MainActivity : ComponentActivity() {
         val select = Button(this).apply {
             text = when (step) {
                 "01" -> "Selecionar ROM"
-                "02" -> "Selecionar arquivo JSON"
                 else -> "Escolher destino"
             }
             textSize = 14f
@@ -282,7 +372,7 @@ class MainActivity : ComponentActivity() {
         }
         card.addView(label("STATUS", 10f, ACCENT, bold = true), matchWidth())
         status = label(
-            "Selecione os três arquivos para habilitar a aplicação do patch.",
+            "Carregando os presets oficiais de Metroid Fusion…",
             13f,
             TEXT_SECONDARY,
         )
@@ -290,32 +380,168 @@ class MainActivity : ComponentActivity() {
         return card
     }
 
+    private fun loadPresets() {
+        executor.execute {
+            try {
+                startPython()
+                val result = Python.getInstance().getModule("android_randovania")
+                    .callAttr("list_fusion_presets", File(filesDir, "randovania-data").absolutePath)
+                    .toString()
+                val jsonPresets = JSONArray(result)
+                val loaded = (0 until jsonPresets.length()).map { index ->
+                    val item = jsonPresets.getJSONObject(index)
+                    PresetOption(item.getString("filename"), item.getString("name"))
+                }
+                runOnUiThread {
+                    presets.clear()
+                    presets.addAll(loaded)
+                    presetsReady = presets.isNotEmpty()
+                    val adapter = object : ArrayAdapter<String>(
+                        this,
+                        android.R.layout.simple_spinner_item,
+                        presets.map { it.name },
+                    ) {
+                        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                            return (super.getView(position, convertView, parent) as TextView).apply {
+                                setTextColor(color(TEXT_PRIMARY))
+                            }
+                        }
+
+                        override fun getDropDownView(
+                            position: Int,
+                            convertView: View?,
+                            parent: ViewGroup,
+                        ): View {
+                            return (super.getDropDownView(position, convertView, parent) as TextView).apply {
+                                setTextColor(color(TEXT_PRIMARY))
+                                setBackgroundColor(color(CARD))
+                                setPadding(dp(12), dp(12), dp(12), dp(12))
+                            }
+                        }
+                    }
+                    adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                    presetSpinner.adapter = adapter
+                    presetSpinner.isEnabled = presetsReady
+                    selectedPreset = presets.firstOrNull()
+                    updateRunButton()
+                }
+            } catch (exception: Exception) {
+                runOnUiThread {
+                    presetsReady = false
+                    status.text =
+                        "Falha ao carregar os presets: ${exception.message ?: exception.javaClass.simpleName}"
+                    operationMessageVisible = true
+                    updateRunButton()
+                }
+            }
+        }
+    }
+
+    private fun generateSeed() {
+        if (seedGenerationInProgress || patchInProgress) return
+        val preset = selectedPreset ?: return
+        val seed = seedNumberInput.text.toString().toLongOrNull()
+        if (seed == null || seed !in 0..2_147_483_646L) {
+            seedSummary.text = "Informe um número entre 0 e 2147483646."
+            return
+        }
+
+        invalidateGeneratedSeed()
+        seedGenerationInProgress = true
+        operationMessageVisible = true
+        status.text = "Iniciando o gerador local…"
+        generateButton.text = "Gerando…"
+        updateRunButton()
+        progressHandler.post(generationProgress)
+
+        executor.execute {
+            try {
+                startPython()
+                val output = File(filesDir, "seeds/fusion-$seed.json")
+                val result = Python.getInstance().getModule("android_randovania")
+                    .callAttr(
+                        "generate_fusion_seed",
+                        File(filesDir, "randovania-data").absolutePath,
+                        preset.filename,
+                        seed,
+                        output.absolutePath,
+                    ).toString()
+                val generated = JSONObject(result)
+                check(output.isFile) { "O gerador terminou sem criar os dados do patch." }
+                runOnUiThread {
+                    generatedPatchFile = output
+                    seedSummary.text =
+                        "Seed ${generated.getString("seed_number")} · ${generated.getString("seed_hash")} · " +
+                            generated.getString("word_hash")
+                    operationMessageVisible = false
+                }
+            } catch (exception: Exception) {
+                runOnUiThread {
+                    generatedPatchFile = null
+                    seedSummary.text =
+                        "Falha ao gerar a seed: ${exception.message ?: exception.javaClass.simpleName}"
+                    operationMessageVisible = true
+                    status.text = seedSummary.text
+                }
+            } finally {
+                runOnUiThread {
+                    seedGenerationInProgress = false
+                    generateButton.text = "Gerar seed offline"
+                    progressHandler.removeCallbacks(generationProgress)
+                    updateRunButton()
+                }
+            }
+        }
+    }
+
+    private val generationProgress = object : Runnable {
+        override fun run() {
+            if (!seedGenerationInProgress) return
+            status.text = Python.getInstance().getModule("android_randovania")
+                .callAttr("get_progress").toString()
+            progressHandler.postDelayed(this, 700)
+        }
+    }
+
+    private fun startPython() {
+        if (!Python.isStarted()) {
+            Python.start(AndroidPlatform(this))
+        }
+    }
+
+    private fun invalidateGeneratedSeed() {
+        if (!::seedSummary.isInitialized || seedGenerationInProgress) return
+        generatedPatchFile = null
+        seedSummary.text = "Gere novamente para aplicar as opções atuais."
+        operationMessageVisible = false
+        updateRunButton()
+    }
+
     private fun applyPatch() {
         if (patchInProgress) return
         val selectedRom = romUri ?: return
-        val selectedPatch = patchUri ?: return
+        val selectedPatch = generatedPatchFile ?: return
         val selectedOutput = outputUri ?: return
         patchInProgress = true
         operationMessageVisible = true
+        updateRunButton()
         runButton.isEnabled = false
         filePickerButtons.forEach { it.isEnabled = false }
+        generateButton.isEnabled = false
         status.text = "Aplicando patch… mantenha o app aberto."
 
         executor.execute {
             try {
                 val romFile = copyToCache(selectedRom, "input-rom.gba")
-                val patchFile = copyToCache(selectedPatch, "patch-data.json")
                 val outputFile = File(cacheDir, "patched-rom.gba")
                 outputFile.delete()
 
-                if (!Python.isStarted()) {
-                    Python.start(AndroidPlatform(this))
-                }
+                startPython()
                 Python.getInstance().getModule("android_patcher").callAttr(
                     "patch_rom",
                     romFile.absolutePath,
                     outputFile.absolutePath,
-                    patchFile.absolutePath,
+                    selectedPatch.absolutePath,
                 )
 
                 check(outputFile.isFile) { "O patcher terminou sem criar o arquivo de saída." }
@@ -335,6 +561,7 @@ class MainActivity : ComponentActivity() {
                 runOnUiThread {
                     patchInProgress = false
                     filePickerButtons.forEach { it.isEnabled = true }
+                    generateButton.isEnabled = presetsReady
                     updateRunButton()
                 }
             }
@@ -361,15 +588,27 @@ class MainActivity : ComponentActivity() {
 
     private fun updateRunButton() {
         if (!::runButton.isInitialized) return
-        val ready = romUri != null && patchUri != null && outputUri != null
-        runButton.isEnabled = ready && !patchInProgress
-        runButton.alpha = if (ready && !patchInProgress) 1f else 0.45f
+        val ready = romUri != null && generatedPatchFile != null && outputUri != null
+        val busy = patchInProgress || seedGenerationInProgress
+        runButton.isEnabled = ready && !busy
+        runButton.alpha = if (ready && !busy) 1f else 0.45f
+        generateButton.isEnabled = presetsReady && !busy
+        presetSpinner.isEnabled = presetsReady && !busy
+        seedNumberInput.isEnabled = presetsReady && !busy
+        randomSeedButton.isEnabled = presetsReady && !busy
         if (::status.isInitialized && !operationMessageVisible) {
             status.text = if (ready) {
                 "Tudo pronto. O patch será aplicado localmente no dispositivo."
+            } else if (!presetsReady) {
+                "Aguardando os presets de Metroid Fusion."
+            } else if (generatedPatchFile == null) {
+                "Escolha um preset e gere a seed antes de aplicar o patch."
             } else {
-                val remaining = listOf(romUri, patchUri, outputUri).count { it == null }
-                "Falta selecionar ${if (remaining == 1) "1 arquivo" else "$remaining arquivos"}."
+                val missing = buildList {
+                    if (romUri == null) add("ROM")
+                    if (outputUri == null) add("destino")
+                }
+                "Selecione ${missing.joinToString(" e ")} para continuar."
             }
         }
     }
@@ -416,6 +655,7 @@ class MainActivity : ComponentActivity() {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
     override fun onDestroy() {
+        progressHandler.removeCallbacks(generationProgress)
         executor.shutdown()
         super.onDestroy()
     }
@@ -431,3 +671,8 @@ class MainActivity : ComponentActivity() {
         const val ACCENT = 0xFF65D7CB.toInt()
     }
 }
+
+private data class PresetOption(
+    val filename: String,
+    val name: String,
+)

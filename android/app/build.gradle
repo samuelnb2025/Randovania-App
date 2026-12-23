@@ -4,6 +4,29 @@ plugins {
     id "com.chaquo.python"
 }
 
+def randovaniaPythonOutput = layout.buildDirectory.dir("generated/python")
+tasks.register("prepareRandovaniaPython", Sync) {
+    from("../../randovania") {
+        include "**/*.py"
+        include "games/*/presets/*.rdvpreset"
+        include "games/fusion/logic_database/**"
+        include "games/fusion/pickup_database/**"
+        include "games/fusion/assets/migration_data.json"
+    }
+    into(randovaniaPythonOutput.map { it.dir("randovania") })
+    doLast {
+        def packageDir = randovaniaPythonOutput.get().dir("randovania").asFile
+        packageDir.mkdirs()
+        new File(packageDir, "version.py").text = "version = '0.0.0-android'\n"
+        new File(packageDir, "version_hash.py").text = """
+git_hash = b'ANDR'
+full_git_hash = 'android'
+git_branch = 'android'
+dirty = False
+"""
+    }
+}
+
 android {
     namespace "org.randovania.app"
     compileSdk 37
@@ -20,18 +43,31 @@ android {
         }
 
         python {
-            version = "3.10"
+            version = "3.12"
             pip {
-                install "jsonschema"
+                install "Cython"
+                install "aiofiles"
+                install "bitstruct"
+                install "construct"
+                install "cryptography"
+                install "dulwich>=0.24.6"
                 install "frozendict"
-                install "typing-extensions"
+                install "json-delta"
+                install "jsonschema"
+                install "networkx"
+                install "packaging"
+                install "python-slugify"
+                install "sentry-sdk>=3"
+                install "tenacity>=7.0.0"
+                install "typing-extensions>=4.16.0"
+                install "zstandard"
             }
         }
     }
 
     sourceSets {
         main {
-            python.srcDirs = ["src/main/python", "../../src"]
+            python.srcDirs = ["src/main/python", "../../src", randovaniaPythonOutput.get().asFile]
         }
     }
 
@@ -47,4 +83,8 @@ android {
 
 dependencies {
     implementation "androidx.activity:activity-ktx:1.10.1"
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("prepareRandovaniaPython")
 }

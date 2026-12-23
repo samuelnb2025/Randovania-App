@@ -1,6 +1,6 @@
 # Randovania MARS para Android
 
-Este projeto Android aberto oferece uma interface nativa para o patcher Python deste repositório. Ele recebe uma ROM fornecida pelo usuário e um arquivo JSON de patch, executa `mars_patcher` localmente e salva a ROM resultante. Não gera sementes nem inclui ROMs.
+Este projeto Android aberto oferece uma interface nativa, vertical e adaptada a celulares para o patcher Python deste repositório. A tela em tema escuro organiza a ROM, o JSON da seed e o destino em etapas separadas, com a ação principal sempre acessível. O app recebe uma ROM fornecida pelo usuário e um arquivo JSON de patch, executa `mars_patcher` localmente e salva a ROM resultante. Não gera sementes nem inclui ROMs.
 
 ## Compatibilidade
 

@@ -12,12 +12,12 @@ Este projeto Android aberto oferece uma interface nativa, vertical e adaptada a 
 
 ## Preparar os arquivos ASM
 
-O patch base de Metroid Fusion exige `m4rs.bps` e, dependendo das opções do JSON, arquivos IPS adicionais em `src/mars_patcher/mf/data/patches/mf_u/asm/`. Eles não estão versionados neste repositório. Coloque ali os arquivos que você fornecer antes de compilar; não inclua ROMs no projeto ou no APK.
+O patch de Metroid Fusion exige `m4rs.bps` e arquivos IPS adicionais. O workflow do GitHub Actions baixa os arquivos oficiais antes de compilar o APK. Para uma compilação local, instale `requests` (`python -m pip install requests`) e execute `python pull-assembly-patches.py` na raiz do repositório; os arquivos serão preparados em `src/mars_patcher/mf/data/patches/mf_u/asm/`. Eles não precisam ser adicionados ao commit. Não inclua ROMs no projeto ou no APK.
 
 ## Gerar um APK de depuração
 
 1. Instale Android Studio, JDK 17, Gradle 8.13 e a plataforma Android SDK 37.
-2. Copie os arquivos ASM fornecidos para o caminho indicado acima.
+2. Para build local, prepare os patches ASM conforme a seção acima.
 3. Abra a pasta `android/` no Android Studio e aguarde a sincronização do Gradle.
 4. Use **Build > Build APK(s)**. O APK de depuração será criado em `android/app/build/outputs/apk/debug/app-debug.apk`.
 
